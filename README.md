@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Django web crawler
 
 A small Django project that crawls one website and tells you which pages mention a word or phrase. I built it to practice Django services, management commands and Docker, and to see how a polite crawler behaves.
@@ -71,6 +72,10 @@ The tests don't touch the network. Requests are mocked.
 - `crawler/services/scraper.py` – downloading pages, pulling out text and links
 - `crawler/services/robots.py` – the robots.txt check
 - `crawler/management/commands/crawl_site.py` – the command-line entry point
+=======
+# traveling-proj-doud
+class project for doudkani back end final test.
+>>>>>>> 225f4971447e873b9b089d2cc0e688826c2da816
 =======
 # traveling-proj-doud
 class project for doudkani back end final test.
