@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# Django web crawler
 
 A small Django project that crawls one website and tells you which pages mention a word or phrase. I built it to practice Django services, management commands and Docker, and to see how a polite crawler behaves.
 
