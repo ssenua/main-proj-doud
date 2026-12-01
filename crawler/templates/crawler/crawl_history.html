@@ -1,0 +1,27 @@
+{% extends "crawler/base.html" %}
+
+{% block title %}Past searches{% endblock %}
+
+{% block content %}
+    <h1>Past searches</h1>
+    <p><a href="{% url 'crawler:search_form' %}">New search</a></p>
+
+    <table>
+        <tr>
+            <th>#</th><th>Site</th><th>Term</th><th>Status</th><th>Pages</th><th>Matches</th><th>Started</th>
+        </tr>
+        {% for run in runs %}
+        <tr>
+            <td>{{ run.id }}</td>
+            <td>{{ run.start_url }}</td>
+            <td>{{ run.search_term }}</td>
+            <td>{{ run.status }}</td>
+            <td>{{ run.pages_visited }}</td>
+            <td><a href="{% url 'crawler:search_results' run.id %}">{{ run.matches_found }}</a></td>
+            <td>{{ run.started_at }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">Nothing yet.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

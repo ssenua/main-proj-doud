@@ -1,0 +1,29 @@
+{% extends "crawler/base.html" %}
+
+{% block title %}Results{% endblock %}
+
+{% block style %}
+    .match { border-left: 4px solid #ccc; padding-left: 12px; margin-bottom: 20px; }
+    .url { font-weight: bold; word-break: break-all; }
+{% endblock %}
+
+{% block content %}
+    <h1>Results for &ldquo;{{ crawl_run.search_term }}&rdquo;</h1>
+    <p class="muted">
+        {{ crawl_run.start_url }}<br>
+        {{ crawl_run.status }} &middot; {{ crawl_run.pages_visited }} pages visited &middot; {{ crawl_run.matches_found }} with a match
+    </p>
+
+    {% if crawl_run.error_message %}<p class="error">{{ crawl_run.error_message }}</p>{% endif %}
+
+    {% for match in matches %}
+        <div class="match">
+            <p class="url"><a href="{{ match.url }}" target="_blank" rel="noopener">{{ match.url }}</a></p>
+            <p>&hellip;{{ match.snippet }}&hellip;</p>
+        </div>
+    {% empty %}
+        <p>Nothing found.</p>
+    {% endfor %}
+
+    <p><a href="{% url 'crawler:search_form' %}">New search</a> &middot; <a href="{% url 'crawler:crawl_history' %}">Past searches</a></p>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "crawler/base.html" %}
+
+{% block title %}Site search{% endblock %}
+
+{% block style %}
+    label { display: block; margin-top: 16px; font-weight: bold; }
+    input[type="text"] { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 20px; padding: 10px 20px; }
+{% endblock %}
+
+{% block content %}
+    <h1>Site search</h1>
+    <p>Crawls the internal pages of a site and lists the ones that contain your search term.</p>
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="website_url">Website</label>
+        <input type="text" id="website_url" name="website_url" placeholder="https://example.com/" required>
+        <p class="muted">Only pages on this site are visited, and robots.txt is checked first.</p>
+
+        <label for="search_term">Search term</label>
+        <input type="text" id="search_term" name="search_term" placeholder="e.g. contact us" required>
+
+        <button type="submit">Start crawl</button>
+    </form>
+
+    <p><a href="{% url 'crawler:crawl_history' %}">Past searches</a></p>
+{% endblock %}
