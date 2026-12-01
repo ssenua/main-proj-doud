@@ -39,17 +39,12 @@ These go in `.env`:
 | `CRAWLER_DELAY_SECONDS` | `1.5` | Pause between pages |
 | `CRAWLER_MAX_PAGES` | `10` | Most pages one crawl will visit |
 
-Please only crawl sites you have permission to crawl.
-
 ## Docker
 
 ```bash
 cp .env.example .env
 docker compose up --build
 ```
-
-It runs on port 8000 with gunicorn, applies migrations on startup, and keeps the SQLite file in a Docker volume. If you open it by IP or domain name, add that to `DJANGO_ALLOWED_HOSTS` in `.env`.
-
 ```bash
 docker compose exec web python manage.py createsuperuser
 docker compose exec web python manage.py crawl_site --url https://example.com/ --search-term hello
@@ -61,18 +56,10 @@ docker compose exec web python manage.py crawl_site --url https://example.com/ -
 python manage.py test
 ```
 
-The tests don't touch the network. Requests are mocked.
 
-## Where things are
 
-- `crawler/services/crawl.py` – the crawl loop
-- `crawler/services/scraper.py` – downloading pages, pulling out text and links
-- `crawler/services/robots.py` – the robots.txt check
-- `crawler/management/commands/crawl_site.py` – the command-line entry point
-=======
-# traveling-proj-doud
-class project for doudkani back end final test.
->>>>>>> 225f4971447e873b9b089d2cc0e688826c2da816
+
+
 =======
 # traveling-proj-doud
 class project for doudkani back end final test.
